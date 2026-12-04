@@ -132,7 +132,7 @@ class PublicController extends Controller
         $query = Post::where('slug', $slug);
 
         // Izinkan admin yang sudah login untuk mempratinjau draf berita
-        if (! auth()->check()) {
+        if (! auth()->user()?->isAdmin()) {
             $query->where('status', 'published');
         }
 

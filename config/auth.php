@@ -63,7 +63,7 @@ return [
 
     'providers' => [
         'users' => [
-            'driver' => 'eloquent',
+            'driver' => 'hybrid_eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
 
@@ -71,6 +71,25 @@ return [
         //     'driver' => 'database',
         //     'table' => 'users',
         // ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Config-Backed Treasurer Account (Bendahara)
+    |--------------------------------------------------------------------------
+    |
+    | Allows the treasurer account to authenticate without modifying existing
+    | production database tables or rows. When a matching user row exists in
+    | the database, the database record takes precedence automatically.
+    |
+    */
+
+    'bendahara' => [
+        'id' => (int) env('BENDAHARA_ID', 999001),
+        'name' => env('BENDAHARA_NAME', 'Bendahara PWI Banyuasin'),
+        'email' => env('BENDAHARA_EMAIL', 'bendahara@pwiba.or.id'),
+        'password' => env('BENDAHARA_PASSWORD'),
+        'password_hash' => env('BENDAHARA_PASSWORD_HASH', '$2y$12$/T3QPaVdh597EeoVgS9zhu9lOiQ/x3Bsytqtb4TWxQYJBzUgjiklO'),
     ],
 
     /*

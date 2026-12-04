@@ -155,12 +155,12 @@
         <div>
             <!-- Header Brand -->
             <div class="h-20 px-6 flex items-center justify-between border-b border-white/10 bg-[#070D1E]">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
+                <a href="{{ auth()->user()?->homeRoute() ?? route('admin.dashboard') }}" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-xl bg-white/10 p-1.5 ring-1 ring-white/20 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                         <img src="{{ $settings['logo_url'] ?? asset('assets/images/pwi-logo.png') }}" alt="Logo PWI" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <div class="text-[10px] font-bold text-amber-400 tracking-wider uppercase">Panel Admin</div>
+                        <div class="text-[10px] font-bold text-amber-400 tracking-wider uppercase">{{ auth()->user()?->isBendahara() ? 'Panel Pembukuan' : 'Panel Admin' }}</div>
                         <div class="text-sm font-black text-white tracking-wide leading-tight">PWI BANYUASIN</div>
                     </div>
                 </a>
@@ -172,20 +172,46 @@
             <!-- User Info Badge (Navy Deep Card) -->
             <div class="p-3.5 mx-4 my-4 rounded-2xl bg-[#142042] border border-blue-900/60 flex items-center gap-3 shadow-inner">
                 <div class="w-10 h-10 rounded-xl bg-blue-600/30 text-amber-400 ring-1 ring-amber-400/30 flex items-center justify-center font-bold text-sm">
-                    <i class="fa-solid fa-user-shield"></i>
+                    <i class="fa-solid {{ auth()->user()?->isBendahara() ? 'fa-file-invoice-dollar' : 'fa-user-shield' }}"></i>
                 </div>
                 <div class="min-w-0 flex-grow">
                     <div class="text-xs font-bold text-white truncate">{{ auth()->user()->name ?? 'Admin PWI' }}</div>
                     <div class="text-[10px] text-emerald-400 flex items-center gap-1 font-medium mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Administrator Aktif</span>
+                        <span>{{ auth()->user()?->isBendahara() ? 'Bendahara Aktif' : 'Administrator Aktif' }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- Navigation Links -->
             <nav class="px-3 space-y-1.5 text-xs font-semibold">
-                
+                @if(auth()->user()?->isBendahara())
+                    <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold text-blue-300/70 uppercase tracking-wider">
+                        Pembukuan Keuangan
+                    </div>
+
+                    <a href="{{ route('admin.financial-reports.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.financial-reports.index') || request()->routeIs('admin.financial-reports.edit') || request()->routeIs('admin.financial-reports.show') ? 'bg-blue-600 text-white font-bold shadow-md shadow-blue-600/40 border-l-4 border-amber-400' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-file-invoice-dollar text-sm w-4 text-amber-400"></i>
+                            <span>Laporan Keuangan</span>
+                        </div>
+                    </a>
+
+                    <a href="{{ route('admin.financial-reports.create') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.financial-reports.create') || request()->is('admin/laporan-keuangan/create') ? 'bg-blue-600 text-white font-bold shadow-md shadow-blue-600/40 border-l-4 border-amber-400' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-plus text-sm w-4 text-emerald-400"></i>
+                            <span>Buat Laporan Baru</span>
+                        </div>
+                    </a>
+
+                    <div class="mx-2 mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/20 text-[11px] text-amber-200 leading-relaxed">
+                        <div class="font-bold text-amber-400 flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-lock text-[10px]"></i>
+                            <span>Hak Akses Bendahara</span>
+                        </div>
+                        <p class="text-slate-300 text-[10px]">Akun ini khusus untuk pengelolaan pembukuan dan laporan keuangan kegiatan PWI.</p>
+                    </div>
+                @else
                 <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold text-blue-300/70 uppercase tracking-wider">
                     Menu Utama
                 </div>
@@ -380,6 +406,7 @@
                         </a>
                     </div>
                 </div>
+                @endif
 
             </nav>
         </div>
@@ -443,7 +470,7 @@
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-100 dark:bg-blue-900/50 border border-blue-200 dark:border-blue-700 flex items-center justify-center font-bold text-xs text-blue-700 dark:text-blue-300 shadow-xs flex-shrink-0">
                         <i class="fa-solid fa-user"></i>
                     </div>
-                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200 hidden md:block">Admin PWI</span>
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200 hidden md:block">{{ auth()->user()?->isBendahara() ? 'Bendahara PWI' : 'Admin PWI' }}</span>
                 </div>
             </div>
         </header>

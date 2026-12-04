@@ -397,12 +397,12 @@
                     </button>
 
                     @auth
-                        <a href="{{ route('admin.dashboard') }}" 
+                        <a href="{{ auth()->user()->homeRoute() }}" 
                            class="w-9 h-9 sm:w-auto sm:h-10 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/30 transition-all duration-200 shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2"
-                           title="Panel Admin"
-                           aria-label="Panel Admin">
-                            <i class="fa-solid fa-gauge-high text-sm sm:text-xs"></i>
-                            <span class="hidden sm:inline">Panel Admin</span>
+                           title="{{ auth()->user()->isBendahara() ? 'Panel Pembukuan' : 'Panel Admin' }}"
+                           aria-label="{{ auth()->user()->isBendahara() ? 'Panel Pembukuan' : 'Panel Admin' }}">
+                            <i class="fa-solid {{ auth()->user()->isBendahara() ? 'fa-file-invoice-dollar' : 'fa-gauge-high' }} text-sm sm:text-xs"></i>
+                            <span class="hidden sm:inline">{{ auth()->user()->isBendahara() ? 'Panel Pembukuan' : 'Panel Admin' }}</span>
                         </a>
                     @else
                         <a href="{{ route('login') }}" 
@@ -470,8 +470,8 @@
             
             <div class="pt-4 border-t border-slate-200 dark:border-white/10 space-y-2">
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="block w-full text-center px-4 py-3 rounded-xl text-sm font-bold text-white bg-blue-600 shadow-md">
-                        <i class="fa-solid fa-gauge-high me-1.5"></i> Panel Admin
+                    <a href="{{ auth()->user()->homeRoute() }}" class="block w-full text-center px-4 py-3 rounded-xl text-sm font-bold text-white bg-blue-600 shadow-md">
+                        <i class="fa-solid {{ auth()->user()->isBendahara() ? 'fa-file-invoice-dollar' : 'fa-gauge-high' }} me-1.5"></i> {{ auth()->user()->isBendahara() ? 'Panel Pembukuan' : 'Panel Admin' }}
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="block w-full text-center px-4 py-3 rounded-xl text-sm font-extrabold text-slate-950 bg-amber-400 shadow-md">

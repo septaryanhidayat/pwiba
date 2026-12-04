@@ -180,10 +180,10 @@
 
                         <div>
                             <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-                                Login Administrator
+                                Login Panel Sistem
                             </h1>
                             <p class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider mt-1">
-                                Pengurus PWI Kabupaten Banyuasin
+                                Pengurus &amp; Bendahara PWI Kabupaten Banyuasin
                             </p>
                         </div>
 

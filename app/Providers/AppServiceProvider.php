@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Auth\HybridUserProvider;
 use App\Models\Setting;
 use App\Services\VisitorTrackerService;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
@@ -26,6 +28,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Auth::provider('hybrid_eloquent', function ($app, array $config) {
+            return new HybridUserProvider($app['hash'], $config['model']);
+        });
+
         if (app()->environment('production') && ! str_ends_with(request()->getHost(), '.test') && ! in_array(request()->getHost(), ['localhost', '127.0.0.1'])) {
             URL::forceScheme('https');
         }
